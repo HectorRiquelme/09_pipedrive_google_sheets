@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Sync{% endblock %}
+{% block content %}
+<h1>Estado de Sincronizacion</h1>
+
+<div class="cards">
+    <div class="card">
+        <h3>Google Sheets</h3>
+        <p class="status {{ 'ok' if status.google_conectado else 'error' }}">
+            {{ "Conectado" if status.google_conectado else "No conectado" }}
+        </p>
+        {% if not status.google_conectado %}
+        <a href="/auth/google" class="btn">Conectar Google</a>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>Deals Sincronizados</h3>
+        <p class="number">{{ status.total_deals_sincronizados }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Ultima Sincronizacion</h3>
+        <p>{{ status.ultima_sincronizacion or "Nunca" }}</p>
+    </div>
+</div>
+
+<div class="actions">
+    <form method="post" action="/api/sync/full" style="display:inline">
+        <button type="submit" class="btn btn-primary">Forzar Sincronizacion Completa</button>
+    </form>
+</div>
+
+{% if status.errores_recientes %}
+<h2>Errores Recientes</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Deal ID</th>
+            <th>Error</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in status.errores_recientes %}
+        <tr>
+            <td>{{ e.deal_id }}</td>
+            <td>{{ e.error }}</td>
+            <td>{{ e.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

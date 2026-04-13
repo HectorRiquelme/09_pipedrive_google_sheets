@@ -1,0 +1,60 @@
+{
+  "mappings": [
+    {
+      "pipedrive_field": "id",
+      "sheet_column": "A",
+      "sheet_header": "Deal ID",
+      "type": "integer",
+      "read_only": true
+    },
+    {
+      "pipedrive_field": "title",
+      "sheet_column": "B",
+      "sheet_header": "Nombre del Deal",
+      "type": "string",
+      "read_only": false
+    },
+    {
+      "pipedrive_field": "value",
+      "sheet_column": "C",
+      "sheet_header": "Valor (CLP)",
+      "type": "number",
+      "read_only": false
+    },
+    {
+      "pipedrive_field": "currency",
+      "sheet_column": "D",
+      "sheet_header": "Moneda",
+      "type": "string",
+      "read_only": false
+    },
+    {
+      "pipedrive_field": "stage_id",
+      "sheet_column": "E",
+      "sheet_header": "Etapa",
+      "type": "integer",
+      "read_only": false
+    },
+    {
+      "pipedrive_field": "owner_name",
+      "sheet_column": "F",
+      "sheet_header": "Propietario",
+      "type": "string",
+      "read_only": true
+    },
+    {
+      "pipedrive_field": "status",
+      "sheet_column": "G",
+      "sheet_header": "Estado",
+      "type": "string",
+      "read_only": false
+    },
+    {
+      "pipedrive_field": "update_time",
+      "sheet_column": "H",
+      "sheet_header": "Ultima Modificacion",
+      "type": "datetime",
+      "read_only": true
+    }
+  ]
+}

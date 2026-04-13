@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Configuracion - Sync{% endblock %}
+{% block content %}
+<h1>Mapeo de Campos</h1>
+<p>Configura como se mapean los campos entre Pipedrive y Google Sheets.</p>
+
+<form method="post" action="/admin/config/update">
+    <table>
+        <thead>
+            <tr>
+                <th>Campo Pipedrive</th>
+                <th>Columna Sheet</th>
+                <th>Encabezado Sheet</th>
+                <th>Tipo</th>
+                <th>Solo lectura</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in mappings %}
+            <tr>
+                <td><code>{{ m.pipedrive_field }}</code></td>
+                <td>
+                    <input type="text" name="column_{{ m.pipedrive_field }}" value="{{ m.sheet_column }}" size="3">
+                </td>
+                <td>
+                    <input type="text" name="header_{{ m.pipedrive_field }}" value="{{ m.sheet_header }}">
+                </td>
+                <td>{{ m.type }}</td>
+                <td>
+                    <input type="checkbox" name="readonly_{{ m.pipedrive_field }}" {{ 'checked' if m.read_only }}>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+</form>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Logs - Sync{% endblock %}
+{% block content %}
+<h1>Log de Sincronizacion</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Direccion</th>
+            <th>Deal ID</th>
+            <th>Accion</th>
+            <th>Estado</th>
+            <th>Error</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in logs %}
+        <tr class="{{ 'row-error' if log['status'] == 'error' else '' }}">
+            <td>{{ log['id'] }}</td>
+            <td>{{ log['direction'] }}</td>
+            <td>{{ log['deal_id'] or '-' }}</td>
+            <td>{{ log['action'] }}</td>
+            <td>{{ log['status'] }}</td>
+            <td>{{ log['error'] or '-' }}</td>
+            <td>{{ log['timestamp'] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if not logs %}
+<p class="empty">No hay registros de sincronizacion.</p>
+{% endif %}
+{% endblock %}

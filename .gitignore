@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.db
+venv/
+credentials.json
+token.json
+*.sqlite3
